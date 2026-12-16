@@ -1,0 +1,151 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VIBE SMM | Social Media Panel</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial;background:#f5f3fa;color:#251b35}
+header{background:#211532;color:white;padding:20px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:25px;font-weight:bold}
+.logo span{color:#f27ab5}
+.login{background:#ed69a7;color:white;border:0;padding:10px 15px;border-radius:20px}
+.hero{background:linear-gradient(135deg,#251339,#82449c);color:white;text-align:center;padding:45px 20px}
+.hero h1{font-size:32px}
+.hero p{color:#eadcf5;line-height:1.6}
+.container{max-width:650px;margin:auto;padding:18px}
+.card{background:white;padding:20px;border-radius:16px;margin-bottom:18px;box-shadow:0 3px 15px #0000000c}
+h2{font-size:21px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.item{background:#f7f0fb;padding:17px 8px;text-align:center;border-radius:12px;font-weight:bold}
+.item span{display:block;font-size:27px;margin-bottom:8px}
+label{display:block;font-weight:bold;margin:16px 0 8px}
+select,input,textarea{width:100%;padding:14px;border:1px solid #ddd;border-radius:10px;font-size:15px;background:white}
+button.action{width:100%;padding:15px;background:#713b91;color:white;border:0;border-radius:10px;font-size:16px;font-weight:bold;margin-top:18px}
+.note{background:#fff1f7;padding:13px;border-radius:10px;color:#713b91;font-size:13px;line-height:1.5}
+footer{background:#211532;color:white;text-align:center;padding:28px}
+footer p{color:#d5c7e3;font-size:13px}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">VIBE <span>SMM</span></div>
+<button class="login" onclick="alert('Demo Login')">Login</button>
+</header>
+
+<section class="hero">
+<h1>Welcome to VIBE SMM</h1>
+<p>Your Complete Social Media Services Panel</p>
+<p>Simple • Smart • Social</p>
+</section>
+
+<div class="container">
+
+<div class="card">
+<h2>🌐 Our Platforms</h2>
+<div class="grid">
+<div class="item"><span>📸</span>Instagram</div>
+<div class="item"><span>📘</span>Facebook</div>
+<div class="item"><span>✈️</span>Telegram</div>
+<div class="item"><span>🟢</span>WhatsApp</div>
+<div class="item"><span>▶️</span>YouTube</div>
+<div class="item"><span>🎵</span>TikTok</div>
+<div class="item"><span>𝕏</span>X / Twitter</div>
+<div class="item"><span>💼</span>LinkedIn</div>
+</div>
+</div>
+
+<div class="card">
+<h2>🛍️ Explore Services</h2>
+
+<label>Select Platform</label>
+<select id="platform" onchange="changeServices()">
+<option>Instagram</option>
+<option>Facebook</option>
+<option>Telegram</option>
+<option>WhatsApp</option>
+<option>YouTube</option>
+<option>TikTok</option>
+<option>X / Twitter</option>
+<option>LinkedIn</option>
+</select>
+
+<label>Select Service</label>
+<select id="service">
+<option>Instagram Content Creation</option>
+<option>Instagram Page Management</option>
+<option>Instagram Reels Promotion</option>
+</select>
+
+<label>Post / Page Link (optional)</label>
+<input id="link" placeholder="Paste your public link">
+
+<label>Your Name</label>
+<input id="customer" placeholder="Enter your name">
+
+<label>Service Details</label>
+<textarea id="details" placeholder="Tell us what service you need"></textarea>
+
+<div class="note">
+Demo mode: No payment, no real order and no automatic delivery. Services require manual confirmation.
+</div>
+
+<button class="action" onclick="sendOrder()">Submit Enquiry</button>
+</div>
+
+<div class="card">
+<h2>⭐ Why Choose VIBE SMM?</h2>
+<p>✓ Multiple Social Media Platforms</p>
+<p>✓ Easy Service Enquiry</p>
+<p>✓ Simple User Interface</p>
+<p>✓ Customer Support</p>
+</div>
+
+</div>
+
+<footer>
+<h2>VIBE SMM</h2>
+<p>Your Social Media Services Partner</p>
+<p>Instagram | Facebook | Telegram | WhatsApp | YouTube</p>
+<p>© 2026 VIBE SMM. All Rights Reserved.</p>
+</footer>
+
+<script>
+const services={
+"Instagram":["Content Creation","Page Management","Reels Promotion"],
+"Facebook":["Page Management","Content Creation","Ads Setup"],
+"Telegram":["Channel Management","Group Setup","Channel Promotion"],
+"WhatsApp":["Business Profile Setup","Catalog Setup","Business Support"],
+"YouTube":["Channel Management","Video Promotion","Thumbnail Design"],
+"TikTok":["Content Creation","Profile Management","Video Promotion"],
+"X / Twitter":["Profile Management","Content Creation","Account Branding"],
+"LinkedIn":["Company Page Setup","Profile Branding","Content Management"]
+};
+
+function changeServices(){
+let p=document.getElementById("platform").value;
+let s=document.getElementById("service");
+s.innerHTML="";
+services[p].forEach(item=>{
+let o=document.createElement("option");
+o.textContent=item;
+s.appendChild(o);
+});
+}
+
+function sendOrder(){
+let name=document.getElementById("customer").value.trim();
+let platform=document.getElementById("platform").value;
+let service=document.getElementById("service").value;
+if(!name){
+alert("Please enter your name");
+return;
+}
+alert("Thank you "+name+"! Your "+platform+" enquiry for "+service+" has been recorded in this demo. No real order was sent.");
+}
+</script>
+</body>
+</html>
