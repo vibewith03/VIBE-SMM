@@ -3,284 +3,457 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>VIBE SMM Dashboard</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VIBE SMM | Digital Growth</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
+:root{
+--bg:#080b18;--panel:#11182c;--panel2:#19233c;
+--purple:#8157ff;--blue:#398cff;--text:#f7f7ff;
+--muted:#a1acc7;--border:#293450;--green:#36d6a0;
+}
 *{box-sizing:border-box}
-body{margin:0;background:#f5f2fa;color:#251b35;font-family:Arial}
-header{background:#211532;color:white;padding:20px;display:flex;justify-content:space-between;align-items:center}
-.logo{font-size:25px;font-weight:bold}
-.logo span{color:#f27ab5}
-button{border:0;border-radius:10px;padding:13px;background:#713b91;color:white;font-weight:bold}
-.wrap{max-width:650px;margin:auto;padding:16px}
-.card{background:white;padding:19px;border-radius:15px;margin:15px 0;box-shadow:0 3px 12px #0000000c}
-h2{font-size:20px}
-input,select{width:100%;padding:14px;margin:9px 0;border:1px solid #ddd;border-radius:9px;font-size:15px}
-.full{width:100%;margin-top:12px}
-.menu{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.menu button{background:#f5eafa;color:#43205c;padding:18px}
-.balance{background:linear-gradient(120deg,#35194d,#9850a7);color:white;padding:23px;border-radius:14px}
-.small{font-size:13px;color:#777}
-.hidden{display:none}
-.item{padding:12px;background:#f8f3fb;border-radius:9px;margin:8px 0}
-footer{text-align:center;background:#211532;color:white;padding:25px;margin-top:25px}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+header{
+position:sticky;top:0;z-index:10;background:#0c1122;
+border-bottom:1px solid var(--border);
+padding:16px 6%;display:flex;align-items:center;justify-content:space-between
+}
+.logo{font-size:23px;font-weight:900;letter-spacing:1px}
+.logo span{color:#a58aff}
+.container{max-width:1050px;margin:auto;padding:22px 16px}
+.hero{
+background:linear-gradient(125deg,#392078,#1c3974,#111a32);
+border:1px solid #51418c;border-radius:22px;padding:35px 25px;margin:12px 0 25px
+}
+.hero h1{font-size:34px;margin:12px 0}
+.hero p{color:#e0def7;line-height:1.7}
+.tag{font-size:12px;letter-spacing:2px;color:#c5b5ff;font-weight:bold}
+.card{
+background:var(--panel);border:1px solid var(--border);
+border-radius:16px;padding:20px;margin-bottom:15px
+}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+h2{font-size:21px;margin:0 0 16px}
+h3{margin:8px 0}
+p{color:var(--muted);line-height:1.6}
+.btn{
+border:0;border-radius:10px;padding:12px 17px;color:white;
+font-weight:bold;background:linear-gradient(100deg,var(--purple),var(--blue));
+margin:4px 3px 4px 0
+}
+.btn2{background:#202b45;border:1px solid var(--border)}
+.btn:disabled{opacity:.6;cursor:not-allowed}
+input,textarea,select{
+width:100%;padding:13px;margin:7px 0 14px;
+background:#0a1123;border:1px solid var(--border);
+border-radius:9px;color:white;outline:none
+}
+textarea{min-height:100px;resize:vertical}
+label{font-size:13px;color:#d1d7e9}
+.nav{display:flex;gap:7px;flex-wrap:wrap;margin:15px 0}
+.hidden{display:none!important}
+.icon{font-size:28px}
+.stat{font-size:26px;font-weight:bold}
+.small{font-size:12px;color:var(--muted)}
+.status{color:var(--green)}
+.notice{padding:13px;border-radius:10px;background:#1b2841;color:#dce5ff;margin:12px 0;line-height:1.5}
+#message{display:none;padding:12px;margin:12px 0;border-radius:9px;background:#202b45}
+.item{padding:13px 0;border-bottom:1px solid var(--border)}
+footer{text-align:center;color:var(--muted);padding:25px;font-size:12px}
+a{color:#bba8ff}
+@media(max-width:650px){
+.grid{grid-template-columns:1fr}
+.hero h1{font-size:28px}
+.container{padding:15px 12px}
+header{padding:14px}
+}
 </style>
 </head>
 <body>
 
 <header>
-<div class="logo">VIBE <span>SMM</span></div>
-<button onclick="show('login')">Login</button>
+ <div class="logo">VIBE <span>SMM</span></div>
+ <button class="btn btn2" onclick="showPage('home')">Home</button>
 </header>
 
-<div class="wrap">
+<main class="container">
+<div id="message"></div>
 
+<!-- HOME -->
 <section id="home">
-<div class="card" style="background:#35194d;color:white;text-align:center;padding:35px 15px">
-<h1>Welcome to VIBE SMM</h1>
-<p>Your Social Media Services Dashboard</p>
-<p>Simple • Smart • Social</p>
-<button onclick="show('register')">Create Account</button>
-</div>
+ <div class="hero">
+  <div class="tag">YOUR DIGITAL GROWTH PARTNER</div>
+  <h1>Build Your Brand.<br>Grow Your Vibe.</h1>
+  <p>Creative digital marketing solutions for creators, businesses and brands.</p>
+  <button class="btn" onclick="showPage('register')">Get Started →</button>
+  <button class="btn btn2" onclick="showPage('login')">Login</button>
+ </div>
 
-<div class="card">
-<h2>Our Services</h2>
-<div class="item">📸 Instagram Promotion</div>
-<div class="item">▶️ YouTube Video Promotion</div>
-<div class="item">📘 Facebook Page Management</div>
-<div class="item">✈️ Telegram Channel Promotion</div>
-<div class="item">🟢 WhatsApp Business Setup</div>
-<div class="item">🎵 TikTok Content Promotion</div>
-</div>
+ <h2>What We Do</h2>
+ <div class="grid">
+  <div class="card"><div class="icon">📢</div><h3>Ad Campaigns</h3><p>Plan and manage paid advertising campaigns.</p></div>
+  <div class="card"><div class="icon">🎬</div><h3>Video Editing</h3><p>Reels, shorts and creative video production.</p></div>
+  <div class="card"><div class="icon">🎨</div><h3>Graphic Design</h3><p>Posters, banners, thumbnails and brand designs.</p></div>
+  <div class="card"><div class="icon">📱</div><h3>Social Media Management</h3><p>Content planning and account management.</p></div>
+ </div>
+ <div class="card">
+  <h2>Start Your Digital Journey</h2>
+  <p>Create an account to explore our services and send an enquiry.</p>
+  <button class="btn" onclick="showPage('register')">Create Account</button>
+ </div>
 </section>
 
+<!-- REGISTER -->
 <section id="register" class="hidden">
-<div class="card">
-<h2>Create Account</h2>
-<input id="regname" placeholder="Your Name">
-  <input id="regemail" type="email" placeholder="Email">
-<input id="regpassword" type="password" placeholder="Create Password">
-<button class="full" onclick="register()">Register Demo</button>
-<button class="full" onclick="show('home')">Back</button>
-</div>
+ <div class="card">
+  <h2>Create Your Account</h2>
+  <label>Full Name</label>
+  <input id="regname" placeholder="Your full name" autocomplete="name">
+  <label>Email Address</label>
+  <input id="regemail" type="email" placeholder="Your email" autocomplete="email">
+  <label>Password</label>
+  <input id="regpassword" type="password" placeholder="At least 6 characters" autocomplete="new-password">
+  <button class="btn" id="registerBtn" onclick="register()">Create Account</button>
+  <p>Already registered? <a href="#" onclick="showPage('login')">Login here</a></p>
+  <button class="btn btn2" onclick="showPage('home')">Back</button>
+ </div>
 </section>
 
+<!-- LOGIN -->
 <section id="login" class="hidden">
-<div class="card">
-<h2>Customer Login</h2>
-<input id="loginemail" type="email" placeholder="Enter your email">
-<input id="loginpassword" type="password" placeholder="Password">
-<button class="full" onclick="login()">Login</button>
-<button class="full" onclick="show('register')">Create Account</button>
-</div>
+ <div class="card">
+  <h2>Welcome Back</h2>
+  <label>Email Address</label>
+  <input id="loginemail" type="email" placeholder="Your email" autocomplete="email">
+  <label>Password</label>
+  <input id="loginpassword" type="password" placeholder="Your password" autocomplete="current-password">
+  <button class="btn" id="loginBtn" onclick="login()">Login</button>
+  <p>Don't have an account? <a href="#" onclick="showPage('register')">Register</a></p>
+  <button class="btn btn2" onclick="showPage('home')">Back</button>
+ </div>
 </section>
 
+<!-- DASHBOARD -->
 <section id="dashboard" class="hidden">
-<h2>Customer Dashboard</h2>
-<div class="balance">
-<p>Demo Wallet Balance</p>
-<h1>₹ <span id="balance">0.00</span></h1>
-<small>Not real money</small>
-</div>
-
-<div class="card">
-<h2>Dashboard Menu</h2>
-<div class="menu">
-<button onclick="show('wallet')">💰 Add Funds</button>
-<button onclick="show('order')">🛍️ New Order</button>
-<button onclick="show('history')">📋 Order History</button>
-<button onclick="show('support')">💬 Support</button>
-</div>
-</div>
-<div class="card">
-<h3>Welcome, <span id="username"></span></h3>
-<button class="full" onclick="logout()">Logout</button>
-</div>
+ <div class="hero">
+  <div class="tag">CUSTOMER DASHBOARD</div>
+  <h1>Hello, <span id="username">User</span> 👋</h1>
+  <p>Welcome to your VIBE SMM account.</p>
+ </div>
+ <div class="grid">
+  <div class="card"><p>Account Status</p><div class="stat status">Active</div></div>
+  <div class="card"><p>Your Enquiries</p><div class="stat" id="ordercount">0</div></div>
+ </div>
+ <div class="nav">
+  <button class="btn" onclick="showPage('services')">Services</button>
+  <button class="btn" onclick="showPage('neworder')">New Enquiry</button>
+  <button class="btn btn2" onclick="loadHistory()">My History</button>
+  <button class="btn btn2" onclick="checkAdmin()">Admin</button>
+  <button class="btn btn2" onclick="logout()">Logout</button>
+ </div>
+ <div class="card">
+  <h2>Your Account</h2>
+  <p id="useremail"></p>
+  <div class="notice">Choose a service and send an enquiry. Our team can discuss the details with you.</div>
+ </div>
 </section>
 
-<section id="wallet" class="hidden">
-<div class="card">
-<h2>Wallet Demo</h2>
-<p>Current Balance: ₹0.00</p>
-<p class="small">Payment is disabled in this demo.</p>
-<button class="full" onclick="alert('Live payments are not configured.')">Add Funds</button>
-<button class="full" onclick="show('dashboard')">Back to Dashboard</button>
-</div>
+<!-- SERVICES -->
+<section id="services" class="hidden">
+ <h2>Our Services</h2>
+ <div class="grid">
+  <div class="card"><div class="icon">📢</div><h3>Ad Campaign Management</h3><p>Campaign planning and paid advertising management.</p><button class="btn" onclick="chooseService('Ad Campaign Management')">Enquire</button></div>
+  <div class="card"><div class="icon">🎥</div><h3>Reels & Video Editing</h3><p>Short videos, reels and creative editing.</p><button class="btn" onclick="chooseService('Reels & Video Editing')">Enquire</button></div>
+  <div class="card"><div class="icon">🖼️</div><h3>Poster & Graphic Design</h3><p>Posters, banners, thumbnails and designs.</p><button class="btn" onclick="chooseService('Poster & Graphic Design')">Enquire</button></div>
+  <div class="card"><div class="icon">📱</div><h3>Social Media Management</h3><p>Content planning and account management.</p><button class="btn" onclick="chooseService('Social Media Management')">Enquire</button></div>
+  <div class="card"><div class="icon">✨</div><h3>Profile Optimization</h3><p>Profile setup, bio writing and presentation.</p><button class="btn" onclick="chooseService('Profile Optimization')">Enquire</button></div>
+  <div class="card"><div class="icon">📝</div><h3>Content Strategy</h3><p>Content ideas and social media strategy.</p><button class="btn" onclick="chooseService('Content Strategy')">Enquire</button></div>
+ </div>
+ <button class="btn btn2" onclick="showPage('dashboard')">Back to Dashboard</button>
 </section>
 
-<section id="order" class="hidden">
-<div class="card">
-<h2>New Service Enquiry</h2>
-<label>Select Platform</label>
-<select id="platform">
-<option>Instagram</option>
-<option>YouTube</option>
-<option>Facebook</option>
-<option>Telegram</option>
-<option>WhatsApp</option>
-<option>TikTok</option>
-</select>
-<label>Select Service</label>
-<select id="service">
-<option>Content Creation</option>
-<option>Social Media Management</option>
-<option>Video Promotion</option>
-<option>Page Management</option>
-<option>Channel Promotion</option>
-<option>Business Profile Setup</option>
-</select>
-<input id="postlink" placeholder="Public Page / Video Link">
-<input id="quantity" type="number" placeholder="Campaign Budget (₹)">
-<button class="full" onclick="placeOrder()">Submit Enquiry</button>
-<button class="full" onclick="show('dashboard')">Back</button>
-<p class="small">Demo enquiry only. No followers, likes or views are delivered automatically.</p>
-</div>
+<!-- NEW ENQUIRY -->
+<section id="neworder" class="hidden">
+ <div class="card">
+  <h2>New Service Enquiry</h2>
+  <label>Choose Service</label>
+  <select id="service">
+   <option>Ad Campaign Management</option>
+   <option>Reels & Video Editing</option>
+   <option>Poster & Graphic Design</option>
+   <option>Social Media Management</option>
+   <option>Profile Optimization</option>
+   <option>Content Strategy</option>
+  </select>
+  <label>Social Media Platform</label>
+  <select id="platform">
+   <option>Instagram</option>
+   <option>YouTube</option>
+   <option>Facebook</option>
+   <option>Other</option>
+  </select>
+  <label>Profile / Page Link (optional)</label>
+  <input id="profilelink" placeholder="Paste your public profile link">
+  <label>Tell us what you need</label>
+  <textarea id="details" placeholder="Describe your requirements..."></textarea>
+  <button class="btn" onclick="submitEnquiry()">Submit Enquiry</button>
+  <button class="btn btn2" onclick="showPage('dashboard')">Back</button>
+ </div>
 </section>
 
+<!-- HISTORY -->
 <section id="history" class="hidden">
-<div class="card">
-<h2>Order History</h2>
-<div id="orders">No enquiries yet.</div>
-<button class="full" onclick="show('dashboard')">Back</button>
-</div>
+ <div class="card">
+  <h2>My Enquiry History</h2>
+  <div class="notice">This list is temporary and only remains while this page is open. It is not yet saved to the online database.</div>
+  <div id="historylist"><p>No enquiries yet.</p></div>
+  <button class="btn btn2" onclick="showPage('dashboard')">Back to Dashboard</button>
+ </div>
 </section>
 
-<section id="support" class="hidden">
-<div class="card">
-<h2>Customer Support</h2>
-<p>Contact VIBE SMM Support</p>
-<input id="message" placeholder="Enter your message">
-<button class="full" onclick="alert('Demo only. Support is not connected.')">Send Message</button>
-<button class="full" onclick="show('dashboard')">Back</button>
-</div>
-</section>
-
+<!-- ADMIN -->
 <section id="admin" class="hidden">
-<div class="card">
-<h2>Admin Demo Dashboard</h2>
-<p>Demo enquiries:</p>
-<div id="adminorders">No enquiries yet.</div>
-<button class="full" onclick="show('home')">Home</button>
-</div>
+ <div class="card">
+  <h2>Admin Access</h2>
+  <div class="status">Admin role verified by Supabase.</div>
+  <p>Your admin account is recognized. The admin management tools need secure database policies and enquiry storage before customer records can be managed here.</p>
+  <div class="notice">Admin dashboard setup is not complete yet.</div>
+  <button class="btn btn2" onclick="showPage('dashboard')">Back</button>
+ </div>
 </section>
 
-</div>
+</main>
 
-<footer>
-<h2>VIBE SMM</h2>
-<p>Your Social Media Services Partner</p>
-<p>© 2026 VIBE SMM</p>
-<p>Demo Website</p>
-</footer>
+<footer>© 2026 VIBE SMM · Digital Growth Solutions</footer>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const SUPABASE_URL = "https://fbtvvypvtnazdlcgjldf.supabase.co";
 const SUPABASE_KEY = "sb_publishable_wrpW3wMzJ4D5LXdLTfKhbQ_svu1x3_t";
-const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
-let currentName="";
-let enquiries=[];
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
 
-function show(id){
-document.querySelectorAll('.wrap section').forEach(s=>s.classList.add('hidden'));
-document.getElementById(id).classList.remove('hidden');
-window.scrollTo(0,0);
-if(id==="history")updateHistory();
-if(id==="admin")updateAdmin();
+let currentUser = null;
+let enquiries = [];
+
+function showMessage(message){
+ const box=document.getElementById("message");
+ box.textContent=message;
+ box.style.display="block";
+ window.scrollTo(0,0);
+ setTimeout(()=>{box.style.display="none"},6000);
 }
 
+function showPage(id){
+ document.querySelectorAll("main section").forEach(section=>{
+  section.classList.add("hidden");
+ });
+ document.getElementById(id).classList.remove("hidden");
+ window.scrollTo(0,0);
+}
+
+function updateDashboard(){
+ if(!currentUser)return;
+ const name=currentUser.user_metadata?.full_name || currentUser.email.split("@")[0];
+ document.getElementById("username").textContent=name;
+ document.getElementById("useremail").textContent=currentUser.email;
+ document.getElementById("ordercount").textContent=enquiries.length;
+}
 
 async function register(){
-  let n = document.getElementById('regname').value.trim();
-  let e = document.getElementById('regemail').value.trim();
-  let p = document.getElementById('regpassword').value;
-
-  if(!n || !e || !p){
-    alert("Enter name, email and password");
-    return;
-  }
-
-  if(p.length < 6){
-    alert("Password must be at least 6 characters");
-    return;
-  }
-
-  const { data, error } = await supabase.auth.signUp({
-    email: e,
-    password: p,
-    options: { data: { full_name: n } }
+ const name=document.getElementById("regname").value.trim();
+ const email=document.getElementById("regemail").value.trim();
+ const password=document.getElementById("regpassword").value;
+ if(!name||!email||!password){
+  showMessage("Please enter your name, email and password.");
+  return;
+ }
+ if(password.length<6){
+  showMessage("Password must contain at least 6 characters.");
+  return;
+ }
+ const button=document.getElementById("registerBtn");
+ button.disabled=true;
+ button.textContent="Creating account...";
+ try{
+  const {data,error}=await supabaseClient.auth.signUp({
+   email:email,
+   password:password,
+   options:{data:{full_name:name}}
   });
-
-  if(error){
-    alert(error.message);
-    return;
-  }
-
+  if(error)throw error;
   if(data.session){
-    currentName = n;
-    document.getElementById('username').textContent = n;
-    show('dashboard');
-  } else {
-    alert("Registration successful! Please check your email to confirm your account.");
+   currentUser=data.user;
+   updateDashboard();
+   showPage("dashboard");
+   showMessage("Account created successfully!");
+  }else{
+   showMessage("Registration successful. Check your email and confirm your account, then login.");
+   showPage("login");
   }
+ }catch(error){
+  showMessage(error.message);
+ }finally{
+  button.disabled=false;
+  button.textContent="Create Account";
+ }
 }
 
 async function login(){
-  let e = document.getElementById('loginemail').value.trim();
-  let p = document.getElementById('loginpassword').value;
-
-  if(!e || !p){
-    alert("Enter email and password");
-    return;
-  }
-
-  const { data, error } = await supabase.auth.signInWithPassword({
-    email: e,
-    password: p
+ const email=document.getElementById("loginemail").value.trim();
+ const password=document.getElementById("loginpassword").value;
+ if(!email||!password){
+  showMessage("Enter your email and password.");
+  return;
+ }
+ const button=document.getElementById("loginBtn");
+ button.disabled=true;
+ button.textContent="Logging in...";
+ try{
+  const {data,error}=await supabaseClient.auth.signInWithPassword({
+   email:email,password:password
   });
-
-  if(error){
-    alert(error.message);
-    return;
-  }
-
-  currentName = data.user.user_metadata.full_name || e.split('@')[0];
-  document.getElementById('username').textContent = currentName;
-  show('dashboard');
+  if(error)throw error;
+  currentUser=data.user;
+  updateDashboard();
+  showPage("dashboard");
+  showMessage("Login successful!");
+ }catch(error){
+  showMessage(error.message);
+ }finally{
+  button.disabled=false;
+  button.textContent="Login";
+ }
 }
 
 async function logout(){
-  await supabase.auth.signOut();
-  currentName = "";
-  show('home');
+ const {error}=await supabaseClient.auth.signOut();
+ if(error){
+  showMessage(error.message);
+  return;
+ }
+ currentUser=null;
+ enquiries=[];
+ showPage("home");
+ showMessage("You have logged out.");
 }
 
-
-function placeOrder(){
-let p=document.getElementById('platform').value;
-let s=document.getElementById('service').value;
-let link=document.getElementById('postlink').value.trim();
-let q=document.getElementById('quantity').value;
-if(!link||!q||Number(q)<=0){alert("Enter a public link and campaign budget");return;}
-enquiries.push({platform:p,service:s,link:link,budget:q});
-alert("Demo enquiry submitted!");
-show('history');
+function chooseService(serviceName){
+ document.getElementById("service").value=serviceName;
+ showPage("neworder");
 }
 
-function updateHistory(){
-let box=document.getElementById('orders');
-box.innerHTML=enquiries.length?enquiries.map((o,i)=>
-'<div class="item">Enquiry #'+(i+1)+'<br>'+o.platform+' - '+o.service+'<br>Budget: ₹'+o.budget+'<br>Status: Demo Received</div>'
-).join(''):'No enquiries yet.';
+function submitEnquiry(){
+ if(!currentUser){
+  showMessage("Please login first.");
+  showPage("login");
+  return;
+ }
+ const service=document.getElementById("service").value;
+ const platform=document.getElementById("platform").value;
+ const link=document.getElementById("profilelink").value.trim();
+ const details=document.getElementById("details").value.trim();
+ if(!details){
+  showMessage("Please describe what service you need.");
+  return;
+ }
+ enquiries.unshift({
+  service:service,
+  platform:platform,
+  link:link,
+  details:details,
+  date:new Date().toLocaleString()
+ });
+ document.getElementById("details").value="";
+ document.getElementById("profilelink").value="";
+ updateDashboard();
+ showPage("history");
+ renderHistory();
+ showMessage("Enquiry added for this session. It has not been sent to the online database.");
 }
 
-function updateAdmin(){
-let box=document.getElementById('adminorders');
-box.innerHTML=enquiries.length?enquiries.map((o,i)=>
-'<div class="item">#'+(i+1)+' '+o.platform+' - '+o.service+'<br>₹'+o.budget+'</div>'
-).join(''):'No enquiries yet.';
+function renderHistory(){
+ const list=document.getElementById("historylist");
+ if(enquiries.length===0){
+  list.innerHTML="<p>No enquiries yet.</p>";
+  return;
+ }
+ list.innerHTML="";
+ enquiries.forEach(item=>{
+  const div=document.createElement("div");
+  div.className="item";
+  const title=document.createElement("strong");
+  title.textContent=item.service;
+  const platform=document.createElement("p");
+  platform.textContent="Platform: "+item.platform;
+  const details=document.createElement("p");
+  details.textContent=item.details;
+  const date=document.createElement("div");
+  date.className="small";
+  date.textContent=item.date;
+  div.append(title,platform,details,date);
+  if(item.link){
+   const link=document.createElement("p");
+   link.textContent="Profile: "+item.link;
+   div.append(link);
+  }
+  list.append(div);
+ });
 }
+
+function loadHistory(){
+ renderHistory();
+ showPage("history");
+}
+
+async function checkAdmin(){
+ if(!currentUser){
+  showMessage("Please login first.");
+  return;
+ }
+ try{
+  const {data,error}=await supabaseClient.rpc("is_admin");
+  if(error)throw error;
+  if(data===true){
+   showPage("admin");
+  }else{
+   showMessage("Admin access only.");
+  }
+ }catch(error){
+  showMessage("Could not verify admin access: "+error.message);
+ }
+}
+
+async function restoreSession(){
+ try{
+  const {data,error}=await supabaseClient.auth.getSession();
+  if(error)throw error;
+  if(data.session){
+   currentUser=data.session.user;
+   updateDashboard();
+   showPage("dashboard");
+  }
+ }catch(error){
+  showMessage(error.message);
+ }
+}
+
+supabaseClient.auth.onAuthStateChange((event,session)=>{
+ if(event==="SIGNED_IN" && session){
+  currentUser=session.user;
+  updateDashboard();
+ }
+ if(event==="SIGNED_OUT"){
+  currentUser=null;
+ }
+});
+
+restoreSession();
 </script>
 </body>
 </html>
