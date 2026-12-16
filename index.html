@@ -173,8 +173,12 @@ footer{text-align:center;background:#211532;color:white;padding:25px;margin-top:
 <p>Demo Website</p>
 </footer>
 
-<script 
-  src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL = "https://fbtvvypvtnazdlcgjldf.supabase.co";
+const SUPABASE_KEY = "sb_publishable_wrpW3wMzJ4D5LXdLTfKhbQ_svu1x3_t";
+const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
 let currentName="";
 let enquiries=[];
 
@@ -186,28 +190,72 @@ if(id==="history")updateHistory();
 if(id==="admin")updateAdmin();
 }
 
-function register(){
-let n=document.getElementById('regname').value.trim();
-let e=document.getElementById('regemail').value.trim();
-if(!n||!e){alert("Enter your name and email");return;}
-currentName=n;
-document.getElementById('username').textContent=n;
-alert("Demo registration successful!");
-show('dashboard');
+
+async function register(){
+  let n = document.getElementById('regname').value.trim();
+  let e = document.getElementById('regemail').value.trim();
+  let p = document.getElementById('regpassword').value;
+
+  if(!n || !e || !p){
+    alert("Enter name, email and password");
+    return;
+  }
+
+  if(p.length < 6){
+    alert("Password must be at least 6 characters");
+    return;
+  }
+
+  const { data, error } = await supabase.auth.signUp({
+    email: e,
+    password: p,
+    options: { data: { full_name: n } }
+  });
+
+  if(error){
+    alert(error.message);
+    return;
+  }
+
+  if(data.session){
+    currentName = n;
+    document.getElementById('username').textContent = n;
+    show('dashboard');
+  } else {
+    alert("Registration successful! Please check your email to confirm your account.");
+  }
 }
 
-function login(){
-let e=document.getElementById('loginemail').value.trim();
-if(!e||!e.includes('@')){alert("Enter a valid email");return;}
-currentName=e.split('@')[0];
-document.getElementById('username').textContent=currentName;
-show('dashboard');
+async function login(){
+  let e = document.getElementById('loginemail').value.trim();
+  let p = document.getElementById('loginpassword').value;
+
+  if(!e || !p){
+    alert("Enter email and password");
+    return;
+  }
+
+  const { data, error } = await supabase.auth.signInWithPassword({
+    email: e,
+    password: p
+  });
+
+  if(error){
+    alert(error.message);
+    return;
+  }
+
+  currentName = data.user.user_metadata.full_name || e.split('@')[0];
+  document.getElementById('username').textContent = currentName;
+  show('dashboard');
 }
 
-function logout(){
-currentName="";
-show('home');
+async function logout(){
+  await supabase.auth.signOut();
+  currentName = "";
+  show('home');
 }
+
 
 function placeOrder(){
 let p=document.getElementById('platform').value;
