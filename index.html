@@ -3,148 +3,232 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>VIBE SMM | Social Media Panel</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VIBE SMM Dashboard</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial;background:#f5f3fa;color:#251b35}
+body{margin:0;background:#f5f2fa;color:#251b35;font-family:Arial}
 header{background:#211532;color:white;padding:20px;display:flex;justify-content:space-between;align-items:center}
 .logo{font-size:25px;font-weight:bold}
 .logo span{color:#f27ab5}
-.login{background:#ed69a7;color:white;border:0;padding:10px 15px;border-radius:20px}
-.hero{background:linear-gradient(135deg,#251339,#82449c);color:white;text-align:center;padding:45px 20px}
-.hero h1{font-size:32px}
-.hero p{color:#eadcf5;line-height:1.6}
-.container{max-width:650px;margin:auto;padding:18px}
-.card{background:white;padding:20px;border-radius:16px;margin-bottom:18px;box-shadow:0 3px 15px #0000000c}
-h2{font-size:21px}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.item{background:#f7f0fb;padding:17px 8px;text-align:center;border-radius:12px;font-weight:bold}
-.item span{display:block;font-size:27px;margin-bottom:8px}
-label{display:block;font-weight:bold;margin:16px 0 8px}
-select,input,textarea{width:100%;padding:14px;border:1px solid #ddd;border-radius:10px;font-size:15px;background:white}
-button.action{width:100%;padding:15px;background:#713b91;color:white;border:0;border-radius:10px;font-size:16px;font-weight:bold;margin-top:18px}
-.note{background:#fff1f7;padding:13px;border-radius:10px;color:#713b91;font-size:13px;line-height:1.5}
-footer{background:#211532;color:white;text-align:center;padding:28px}
-footer p{color:#d5c7e3;font-size:13px}
+button{border:0;border-radius:10px;padding:13px;background:#713b91;color:white;font-weight:bold}
+.wrap{max-width:650px;margin:auto;padding:16px}
+.card{background:white;padding:19px;border-radius:15px;margin:15px 0;box-shadow:0 3px 12px #0000000c}
+h2{font-size:20px}
+input,select{width:100%;padding:14px;margin:9px 0;border:1px solid #ddd;border-radius:9px;font-size:15px}
+.full{width:100%;margin-top:12px}
+.menu{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.menu button{background:#f5eafa;color:#43205c;padding:18px}
+.balance{background:linear-gradient(120deg,#35194d,#9850a7);color:white;padding:23px;border-radius:14px}
+.small{font-size:13px;color:#777}
+.hidden{display:none}
+.item{padding:12px;background:#f8f3fb;border-radius:9px;margin:8px 0}
+footer{text-align:center;background:#211532;color:white;padding:25px;margin-top:25px}
 </style>
 </head>
 <body>
 
 <header>
 <div class="logo">VIBE <span>SMM</span></div>
-<button class="login" onclick="alert('Demo Login')">Login</button>
+<button onclick="show('login')">Login</button>
 </header>
 
-<section class="hero">
+<div class="wrap">
+
+<section id="home">
+<div class="card" style="background:#35194d;color:white;text-align:center;padding:35px 15px">
 <h1>Welcome to VIBE SMM</h1>
-<p>Your Complete Social Media Services Panel</p>
+<p>Your Social Media Services Dashboard</p>
 <p>Simple • Smart • Social</p>
+<button onclick="show('register')">Create Account</button>
+</div>
+
+<div class="card">
+<h2>Our Services</h2>
+<div class="item">📸 Instagram Promotion</div>
+<div class="item">▶️ YouTube Video Promotion</div>
+<div class="item">📘 Facebook Page Management</div>
+<div class="item">✈️ Telegram Channel Promotion</div>
+<div class="item">🟢 WhatsApp Business Setup</div>
+<div class="item">🎵 TikTok Content Promotion</div>
+</div>
 </section>
 
-<div class="container">
+<section id="register" class="hidden">
+<div class="card">
+<h2>Create Account</h2>
+<input id="regname" placeholder="Your Name">
+<input id="regemail" type="email" placeholder="Email">
+<button class="full" onclick="register()">Register Demo</button>
+<button class="full" onclick="show('home')">Back</button>
+</div>
+</section>
+
+<section id="login" class="hidden">
+<div class="card">
+<h2>Customer Login Demo</h2>
+<input id="loginemail" type="email" placeholder="Enter your email">
+<button class="full" onclick="login()">Login</button>
+<button class="full" onclick="show('register')">Create Account</button>
+</div>
+</section>
+
+<section id="dashboard" class="hidden">
+<h2>Customer Dashboard</h2>
+<div class="balance">
+<p>Demo Wallet Balance</p>
+<h1>₹ <span id="balance">0.00</span></h1>
+<small>Not real money</small>
+</div>
 
 <div class="card">
-<h2>🌐 Our Platforms</h2>
-<div class="grid">
-<div class="item"><span>📸</span>Instagram</div>
-<div class="item"><span>📘</span>Facebook</div>
-<div class="item"><span>✈️</span>Telegram</div>
-<div class="item"><span>🟢</span>WhatsApp</div>
-<div class="item"><span>▶️</span>YouTube</div>
-<div class="item"><span>🎵</span>TikTok</div>
-<div class="item"><span>𝕏</span>X / Twitter</div>
-<div class="item"><span>💼</span>LinkedIn</div>
+<h2>Dashboard Menu</h2>
+<div class="menu">
+<button onclick="show('wallet')">💰 Add Funds</button>
+<button onclick="show('order')">🛍️ New Order</button>
+<button onclick="show('history')">📋 Order History</button>
+<button onclick="show('support')">💬 Support</button>
 </div>
 </div>
-
 <div class="card">
-<h2>🛍️ Explore Services</h2>
+<h3>Welcome, <span id="username"></span></h3>
+<button class="full" onclick="logout()">Logout</button>
+</div>
+</section>
 
+<section id="wallet" class="hidden">
+<div class="card">
+<h2>Wallet Demo</h2>
+<p>Current Balance: ₹0.00</p>
+<p class="small">Payment is disabled in this demo.</p>
+<button class="full" onclick="alert('Live payments are not configured.')">Add Funds</button>
+<button class="full" onclick="show('dashboard')">Back to Dashboard</button>
+</div>
+</section>
+
+<section id="order" class="hidden">
+<div class="card">
+<h2>New Service Enquiry</h2>
 <label>Select Platform</label>
-<select id="platform" onchange="changeServices()">
+<select id="platform">
 <option>Instagram</option>
+<option>YouTube</option>
 <option>Facebook</option>
 <option>Telegram</option>
 <option>WhatsApp</option>
-<option>YouTube</option>
 <option>TikTok</option>
-<option>X / Twitter</option>
-<option>LinkedIn</option>
 </select>
-
 <label>Select Service</label>
 <select id="service">
-<option>Instagram Content Creation</option>
-<option>Instagram Page Management</option>
-<option>Instagram Reels Promotion</option>
+<option>Content Creation</option>
+<option>Social Media Management</option>
+<option>Video Promotion</option>
+<option>Page Management</option>
+<option>Channel Promotion</option>
+<option>Business Profile Setup</option>
 </select>
-
-<label>Post / Page Link (optional)</label>
-<input id="link" placeholder="Paste your public link">
-
-<label>Your Name</label>
-<input id="customer" placeholder="Enter your name">
-
-<label>Service Details</label>
-<textarea id="details" placeholder="Tell us what service you need"></textarea>
-
-<div class="note">
-Demo mode: No payment, no real order and no automatic delivery. Services require manual confirmation.
+<input id="postlink" placeholder="Public Page / Video Link">
+<input id="quantity" type="number" placeholder="Campaign Budget (₹)">
+<button class="full" onclick="placeOrder()">Submit Enquiry</button>
+<button class="full" onclick="show('dashboard')">Back</button>
+<p class="small">Demo enquiry only. No followers, likes or views are delivered automatically.</p>
 </div>
+</section>
 
-<button class="action" onclick="sendOrder()">Submit Enquiry</button>
-</div>
-
+<section id="history" class="hidden">
 <div class="card">
-<h2>⭐ Why Choose VIBE SMM?</h2>
-<p>✓ Multiple Social Media Platforms</p>
-<p>✓ Easy Service Enquiry</p>
-<p>✓ Simple User Interface</p>
-<p>✓ Customer Support</p>
+<h2>Order History</h2>
+<div id="orders">No enquiries yet.</div>
+<button class="full" onclick="show('dashboard')">Back</button>
 </div>
+</section>
+
+<section id="support" class="hidden">
+<div class="card">
+<h2>Customer Support</h2>
+<p>Contact VIBE SMM Support</p>
+<input id="message" placeholder="Enter your message">
+<button class="full" onclick="alert('Demo only. Support is not connected.')">Send Message</button>
+<button class="full" onclick="show('dashboard')">Back</button>
+</div>
+</section>
+
+<section id="admin" class="hidden">
+<div class="card">
+<h2>Admin Demo Dashboard</h2>
+<p>Demo enquiries:</p>
+<div id="adminorders">No enquiries yet.</div>
+<button class="full" onclick="show('home')">Home</button>
+</div>
+</section>
 
 </div>
 
 <footer>
 <h2>VIBE SMM</h2>
 <p>Your Social Media Services Partner</p>
-<p>Instagram | Facebook | Telegram | WhatsApp | YouTube</p>
-<p>© 2026 VIBE SMM. All Rights Reserved.</p>
+<p>© 2026 VIBE SMM</p>
+<p>Demo Website</p>
 </footer>
 
 <script>
-const services={
-"Instagram":["Content Creation","Page Management","Reels Promotion"],
-"Facebook":["Page Management","Content Creation","Ads Setup"],
-"Telegram":["Channel Management","Group Setup","Channel Promotion"],
-"WhatsApp":["Business Profile Setup","Catalog Setup","Business Support"],
-"YouTube":["Channel Management","Video Promotion","Thumbnail Design"],
-"TikTok":["Content Creation","Profile Management","Video Promotion"],
-"X / Twitter":["Profile Management","Content Creation","Account Branding"],
-"LinkedIn":["Company Page Setup","Profile Branding","Content Management"]
-};
+let currentName="";
+let enquiries=[];
 
-function changeServices(){
-let p=document.getElementById("platform").value;
-let s=document.getElementById("service");
-s.innerHTML="";
-services[p].forEach(item=>{
-let o=document.createElement("option");
-o.textContent=item;
-s.appendChild(o);
-});
+function show(id){
+document.querySelectorAll('.wrap section').forEach(s=>s.classList.add('hidden'));
+document.getElementById(id).classList.remove('hidden');
+window.scrollTo(0,0);
+if(id==="history")updateHistory();
+if(id==="admin")updateAdmin();
 }
 
-function sendOrder(){
-let name=document.getElementById("customer").value.trim();
-let platform=document.getElementById("platform").value;
-let service=document.getElementById("service").value;
-if(!name){
-alert("Please enter your name");
-return;
+function register(){
+let n=document.getElementById('regname').value.trim();
+let e=document.getElementById('regemail').value.trim();
+if(!n||!e){alert("Enter your name and email");return;}
+currentName=n;
+document.getElementById('username').textContent=n;
+alert("Demo registration successful!");
+show('dashboard');
 }
-alert("Thank you "+name+"! Your "+platform+" enquiry for "+service+" has been recorded in this demo. No real order was sent.");
+
+function login(){
+let e=document.getElementById('loginemail').value.trim();
+if(!e||!e.includes('@')){alert("Enter a valid email");return;}
+currentName=e.split('@')[0];
+document.getElementById('username').textContent=currentName;
+show('dashboard');
+}
+
+function logout(){
+currentName="";
+show('home');
+}
+
+function placeOrder(){
+let p=document.getElementById('platform').value;
+let s=document.getElementById('service').value;
+let link=document.getElementById('postlink').value.trim();
+let q=document.getElementById('quantity').value;
+if(!link||!q||Number(q)<=0){alert("Enter a public link and campaign budget");return;}
+enquiries.push({platform:p,service:s,link:link,budget:q});
+alert("Demo enquiry submitted!");
+show('history');
+}
+
+function updateHistory(){
+let box=document.getElementById('orders');
+box.innerHTML=enquiries.length?enquiries.map((o,i)=>
+'<div class="item">Enquiry #'+(i+1)+'<br>'+o.platform+' - '+o.service+'<br>Budget: ₹'+o.budget+'<br>Status: Demo Received</div>'
+).join(''):'No enquiries yet.';
+}
+
+function updateAdmin(){
+let box=document.getElementById('adminorders');
+box.innerHTML=enquiries.length?enquiries.map((o,i)=>
+'<div class="item">#'+(i+1)+' '+o.platform+' - '+o.service+'<br>₹'+o.budget+'</div>'
+).join(''):'No enquiries yet.';
 }
 </script>
 </body>
