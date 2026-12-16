@@ -58,7 +58,8 @@ footer{text-align:center;background:#211532;color:white;padding:25px;margin-top:
 <div class="card">
 <h2>Create Account</h2>
 <input id="regname" placeholder="Your Name">
-<input id="regemail" type="email" placeholder="Email">
+  <input id="regemail" type="email" placeholder="Email">
+<input id="regpassword" type="password" placeholder="Create Password">
 <button class="full" onclick="register()">Register Demo</button>
 <button class="full" onclick="show('home')">Back</button>
 </div>
@@ -66,8 +67,9 @@ footer{text-align:center;background:#211532;color:white;padding:25px;margin-top:
 
 <section id="login" class="hidden">
 <div class="card">
-<h2>Customer Login Demo</h2>
+<h2>Customer Login</h2>
 <input id="loginemail" type="email" placeholder="Enter your email">
+<input id="loginpassword" type="password" placeholder="Password">
 <button class="full" onclick="login()">Login</button>
 <button class="full" onclick="show('register')">Create Account</button>
 </div>
